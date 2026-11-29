@@ -5,14 +5,13 @@ const sourceDir = new URL('./direct-content/', import.meta.url);
 const outputDir = new URL('./content/', import.meta.url);
 const indexFile = new URL('./index.json', import.meta.url);
 const topics = new Map([
-  ['books', 'self-help.json'],
   ['sd', 'system-design.json'],
   ['lld', 'low-level-design.json'],
   ['ai', 'ai-cv-llm.json'],
 ]);
 
 async function refresh() {
-  const filenames = (await readdir(sourceDir)).filter(name => name.endsWith('.json')).sort();
+  const filenames = (await readdir(sourceDir, { recursive: true })).filter(name => name.endsWith('.json')).sort();
   if (!filenames.length) throw new Error('No JSON source files in direct-content/');
 
   const grouped = new Map([...topics.keys()].map(category => [category, []]));
@@ -22,6 +21,8 @@ async function refresh() {
     if (!Array.isArray(posts)) throw new Error(filename + ' needs a posts array.');
 
     for (const post of posts) {
+      if (post?.category === 'books' || post?.tags?.includes('linkedin') ||
+          /linkedin\.com\//i.test(post?.sourceUrl || '') || /^linkedin-/i.test(post?.id || '')) continue;
       if (!post || typeof post.id !== 'string' || !post.id.trim() || !topics.has(post.category)) {
         throw new Error(filename + ' has a post with an invalid id or category.');
       }

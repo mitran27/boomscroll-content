@@ -1,18 +1,6 @@
 {
   "posts": [
     {
-      "id": "linkedin-lld-0001",
-      "category": "lld",
-      "source": "Addy Osmani · LinkedIn",
-      "createdAt": "2026-11-23T15:00:00Z",
-      "title": "Extract shared React behavior into a custom hook",
-      "body": "When components repeat the same stateful behavior, a custom hook can share that logic while leaving each component in charge of rendering. For example, two screens can reuse subscription setup and cleanup while presenting different controls.",
-      "tags": [
-        "react-design"
-      ],
-      "sourceUrl": "https://www.linkedin.com/posts/addyosmani_softwareengineering-programming-javascript-activity-7400073499291152384-2I_g"
-    },
-    {
       "id": "b0001-lld-0101",
       "category": "lld",
       "source": "LLD · Thread-safe singleton",

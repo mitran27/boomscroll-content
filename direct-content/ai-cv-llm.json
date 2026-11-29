@@ -1,18 +1,6 @@
 {
   "posts": [
     {
-      "id": "linkedin-ai-0001",
-      "category": "ai",
-      "source": "Andrew F. · LinkedIn",
-      "createdAt": "2026-11-23T15:00:00Z",
-      "title": "Turn an agent failure into a regression evaluation",
-      "body": "Capture a specific failure and make it a test you can rerun after changing the workflow. For example, if a support agent claims a refund succeeded after a tool error, preserve that scenario and check that the next version reports the failure accurately.",
-      "tags": [
-        "agent-evaluation"
-      ],
-      "sourceUrl": "https://www.linkedin.com/posts/filev_improve-agentic-performance-with-evals-and-activity-7384343136346521600-hjBj"
-    },
-    {
       "id": "b0001-ai-0101",
       "category": "ai",
       "source": "LLM serving · Paged attention",

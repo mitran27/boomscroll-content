@@ -1,0 +1,1083 @@
+{
+  "posts": [
+    {
+      "id": "system-design-interview-vol-2-proximity-service",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 1",
+      "createdAt": "2026-11-27T18:00:00Z",
+      "title": "Use a spatial index to find nearby candidates",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-guide",
+        "chapter-walkthrough"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 14,
+        "last": 57
+      },
+      "slides": [
+        {
+          "title": "Core idea",
+          "body": "Map locations into cells so a lookup can inspect the cell containing the query and enough neighbors to cover the desired radius. Cell membership is a coarse filter. Exact distance still determines the final ordering."
+        },
+        {
+          "title": "Walkthrough",
+          "body": "Dense city cells and sparse rural cells produce different candidate counts. Pick a resolution suitable for the request radius, and consider varying resolution or subdividing hot cells."
+        },
+        {
+          "title": "Trade-offs and checks",
+          "body": "Test a search near a cell edge. A place just across the boundary can be closer than places in the same cell. Account for that before limiting, ranking, or paginating results."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-01-read-heavy-location-catalog",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 1",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Separate business details from geographic lookup",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 14,
+        "last": 57
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "A location lookup can return identifiers from an indexed position set and hydrate business details separately. Changes to positions and attributes have different freshness needs."
+        },
+        {
+          "title": "Try the design",
+          "body": "Move a store and edit its opening hours. Trace which view might briefly lag for each edit."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-01-spatial-candidate-index",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 1",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Choose a spatial index before exact distance checks",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 14,
+        "last": 57
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "A spatial index narrows the candidates near a query point. Nearby stores can lie across cell boundaries, so candidate expansion and exact distance checks matter."
+        },
+        {
+          "title": "Try the design",
+          "body": "Put a shopper near a geohash boundary and list candidate cells for a five-kilometer search."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-02-nearby-friends-distribution",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 2",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Distribute movement updates to interested friends",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 58,
+        "last": 90
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "The server can publish location updates to subscribers and compute which friendships are relevant. Fan-out grows with update frequency and the number of subscribed friends."
+        },
+        {
+          "title": "Try the design",
+          "body": "Simulate a user with 500 friends who updates every few seconds. Bound the fan-out and account for a viewer who reconnects."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-02-nearby-friends-presence",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 2",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Expire a location when its owner goes offline",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 58,
+        "last": 90
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "Realtime nearby results change with location and presence. Freshness limits keep old signals from displaying a disconnected client as active."
+        },
+        {
+          "title": "Try the design",
+          "body": "Disconnect a mobile client and decide how long old locations remain eligible for nearby views."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-nearby-friends",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 2",
+      "createdAt": "2026-11-27T18:00:00Z",
+      "title": "Publish location only within a current visibility window",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-guide",
+        "chapter-walkthrough"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 58,
+        "last": 90
+      },
+      "slides": [
+        {
+          "title": "Core idea",
+          "body": "Accept periodic location updates, keep the latest position and timestamp, and route changes to eligible nearby friends. Scope subscriptions to authorized relationships and active sessions."
+        },
+        {
+          "title": "Walkthrough",
+          "body": "A connection loss can make a previously accurate location misleading. Expire stale positions and make freshness visible. Remove access promptly when location sharing is revoked."
+        },
+        {
+          "title": "Trade-offs and checks",
+          "body": "Frequent updates improve freshness and use more battery and network capacity. Tune frequency against movement and user needs, then measure end-to-end delay from update to display."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-03-map-tiles-and-versions",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 3",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Serve map tiles independently from navigation requests",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 91,
+        "last": 134
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "Tiles divide map imagery into cacheable pieces indexed by zoom and position. Route computation and live traffic update on different timescales."
+        },
+        {
+          "title": "Try the design",
+          "body": "Trace a zoom action and a reroute request. Identify upstream dependencies and cache keys for each operation."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-navigation",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 3",
+      "createdAt": "2026-11-27T18:00:00Z",
+      "title": "Route through a road graph that changes unevenly",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-guide",
+        "chapter-walkthrough"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 91,
+        "last": 134
+      },
+      "slides": [
+        {
+          "title": "Core idea",
+          "body": "Convert road segments and intersections into a graph with constraints and estimated traversal cost. Keep topology and changing traffic signals separate so new speed estimates do not require rebuilding the whole graph."
+        },
+        {
+          "title": "Walkthrough",
+          "body": "Search from origin to destination using a heuristic or preprocessed routing index. Track version and recency of traffic estimates, and handle route recalculation when the driver deviates or important conditions change."
+        },
+        {
+          "title": "Trade-offs and checks",
+          "body": "A route computed on stale data may remain valid but take longer. Road closures change reachability and require different urgency. Define fallback behavior when live traffic is unavailable."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-03-route-updates",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 3",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Recompute routes when live traffic crosses a meaningful threshold",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 91,
+        "last": 134
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "A route can be computed over a graph whose edge weights change. The service needs to choose when to propose a better path without pushing every speed estimate to every client."
+        },
+        {
+          "title": "Try the design",
+          "body": "Close one road and slow a second. Define which active trips receive a trigger to reroute."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-04-consumer-offsets",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 4",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Commit a consumer offset at the intended processing boundary",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 135,
+        "last": 184
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "A committed offset represents progress through a partition. A crash after a side effect and before offset commit can repeat the effect on recovery."
+        },
+        {
+          "title": "Try the design",
+          "body": "Trace a consumer crash between updating a database and saving its position. Show where uniqueness or a transaction can protect the result."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-distributed-message-queues",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 4",
+      "createdAt": "2026-11-27T18:00:00Z",
+      "title": "Choose partition scope for ordering and replay",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-guide",
+        "chapter-walkthrough"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 135,
+        "last": 184
+      },
+      "slides": [
+        {
+          "title": "Core idea",
+          "body": "Append records to partition logs and assign a monotonically increasing offset within each partition. Producers choose a partition key. Ordering applies within that partition, so related records need a compatible key."
+        },
+        {
+          "title": "Walkthrough",
+          "body": "Consumers in a group distribute partition work. A consumer that applies a side effect and loses its checkpoint may process the record again. Design handlers to deduplicate using a stable event ID."
+        },
+        {
+          "title": "Trade-offs and checks",
+          "body": "Track oldest unprocessed record age and rebalance time. Define retention and recovery when a consumer resumes at an offset that has already expired."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-04-queue-log-layout",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 4",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Lay out a queue as appendable partition segments",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 135,
+        "last": 184
+      },
+      "slides": [
+        {
+          "title": "Keep position separate from position in a file",
+          "body": "Give each record a logical offset within a partition and append it to the active segment. A sparse offset index points a fetcher near its target, after which a short sequential scan finds the record. Sealed segments can be read while the active segment continues to grow. Consumers track logical offsets even as the physical files roll over."
+        },
+        {
+          "title": "Make durability and retention visible",
+          "body": "Acknowledge based on the configured persistence and replication policy. A consumer checkpoint records where it can resume, and replay can repeat work performed before that checkpoint was saved. Segment retention bounds recoverable history. Define the response when a stored consumer offset precedes the earliest retained record."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-05-metrics-collection",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 5",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Choose push or pull for the shape of the workload",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 185,
+        "last": 216
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "Pull allows collectors to control their scrape schedules. Push can suit short-lived workloads that might finish between scrapes, but needs collection and buffering contracts."
+        },
+        {
+          "title": "Try the design",
+          "body": "Design collection for long-running web workers and 10-second jobs. Define what happens when the collector is unavailable."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-metrics-monitoring",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 5",
+      "createdAt": "2026-11-27T18:00:00Z",
+      "title": "Make time-series cardinality a design constraint",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-guide",
+        "chapter-walkthrough"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 185,
+        "last": 216
+      },
+      "slides": [
+        {
+          "title": "Core idea",
+          "body": "Ingest timestamped values with metric names and labels. Grouping by bounded dimensions such as service and region supports operational queries. Labels with one value per user or request can overwhelm the series index."
+        },
+        {
+          "title": "Walkthrough",
+          "body": "Persist recent data for detailed queries and downsample older records for trends. Choose aggregations that preserve the questions you need to ask. Averages alone can hide a change in tail latency."
+        },
+        {
+          "title": "Trade-offs and checks",
+          "body": "Alert on symptoms that users experience and include enough context to locate the source. Missing samples need an explicit meaning, especially when the monitoring pipeline itself is failing."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-05-time-series-rollups",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 5",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Keep different resolutions for recent and historical metrics",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 185,
+        "last": 216
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "Detailed samples help investigations over short windows. Downsampling extends retention while reducing the information available about individual spikes."
+        },
+        {
+          "title": "Try the design",
+          "body": "Preserve six months of request latency data and state which percentiles or distributions survive the hourly rollup."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-06-aggregation-keys",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 6",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Choose aggregation keys for campaign traffic skew",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 217,
+        "last": 257
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "A very popular campaign can overwhelm one processing partition. Partial aggregates can distribute work and then merge by campaign and time window."
+        },
+        {
+          "title": "Try the design",
+          "body": "Send half of all events to one campaign and choose how to split its intermediate counters while preserving final totals."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-06-click-dedup",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 6",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Keep duplicate clicks from inflating billing",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 217,
+        "last": 257
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "Replayed click events need stable identities and a deduplication policy. The billing path also needs an authoritative way to reconcile late data."
+        },
+        {
+          "title": "Try the design",
+          "body": "Replay a partition after a checkpoint and compare raw counts with unique billable clicks."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-ad-click-aggregation",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 6",
+      "createdAt": "2026-11-27T18:00:00Z",
+      "title": "Aggregate click events in event time",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-guide",
+        "chapter-walkthrough"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 217,
+        "last": 257
+      },
+      "slides": [
+        {
+          "title": "Core idea",
+          "body": "Ingest clicks carrying event IDs and occurrence timestamps. Partition by a key that supports aggregation, and build counters for windows while allowing independent worker retries."
+        },
+        {
+          "title": "Walkthrough",
+          "body": "Use a watermark to estimate when most events for a window have arrived. Decide whether late records revise a published result or flow into reconciliation. A duplicated click should not increment billing twice."
+        },
+        {
+          "title": "Trade-offs and checks",
+          "body": "Compare streamed results with a bounded replay from durable records. Separate a provisional real-time counter from the accounting figure when they have different accuracy and latency requirements."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-hotel-reservations",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 7",
+      "createdAt": "2026-11-27T18:00:00Z",
+      "title": "Reserve the right inventory for every night",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-guide",
+        "chapter-walkthrough"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 258,
+        "last": 296
+      },
+      "slides": [
+        {
+          "title": "Core idea",
+          "body": "A reservation consumes inventory on each night of a stay. Check and update all affected room-night rows atomically, or design a hold protocol with explicit confirmation and release."
+        },
+        {
+          "title": "Walkthrough",
+          "body": "Two customers can see one remaining room when they both read availability. The reservation write must recheck the invariant or use an atomic constraint. Give retries a booking ID so they cannot consume inventory twice."
+        },
+        {
+          "title": "Trade-offs and checks",
+          "body": "Set expiration for payment holds and handle confirmation racing with expiry. Test what the customer sees when payment succeeds but confirmation is delayed or inventory has already been released."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-07-reservation-concurrency",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 7",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Use a concurrency rule for competing last-room requests",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 258,
+        "last": 296
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "Pessimistic locking and optimistic version checks can both guard capacity, with different retry and wait costs. An ambiguous request outcome also needs a stable reservation identity."
+        },
+        {
+          "title": "Try the design",
+          "body": "Race two bookings for the last room and lose one response. Demonstrate the invariant and the retry behavior."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-07-room-type-inventory",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 7",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Represent availability by room type and date",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 258,
+        "last": 296
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "Booking a room type can reserve inventory for every night even when a room number is assigned later. A multi-night reservation must account for each date it touches."
+        },
+        {
+          "title": "Try the design",
+          "body": "Book three nights with two available and one full. Identify the atomic inventory changes and the customer result."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-08-mail-delivery-paths",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 8",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Separate sending from mailbox synchronization",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 297,
+        "last": 323
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "Sending mail to another domain and synchronizing a mailbox solve different problems. The delivery path needs recipient-specific state and retries."
+        },
+        {
+          "title": "Try the design",
+          "body": "Send a message to two domains, one unreachable. Track what the sender sees and how the delayed delivery resumes."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-08-mailbox-index",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 8",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Partition mailbox metadata separately from large message bodies",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 297,
+        "last": 323
+      },
+      "slides": [
+        {
+          "title": "Follow a mailbox page",
+          "body": "Keep the per-user listing in a compact mailbox index and store large immutable message bodies behind references. Opening a mailbox reads a small ordered slice of metadata, and opening a message resolves its body. This lets the common listing operation stay responsive even when messages have large attachments."
+        },
+        {
+          "title": "Give deletion two clocks",
+          "body": "Remove or hide the mailbox reference according to the user-facing deletion contract. Shared body storage requires a separate retention and garbage-collection process so one deletion does not remove another recipient’s accessible copy. Track unreferenced blobs and include retries after a metadata commit if the body write or cleanup is interrupted."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-distributed-email",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 8",
+      "createdAt": "2026-11-27T18:00:00Z",
+      "title": "Separate delivery, mailbox listing, and message storage",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-guide",
+        "chapter-walkthrough"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 297,
+        "last": 323
+      },
+      "slides": [
+        {
+          "title": "Core idea",
+          "body": "Accept and queue a send durably, resolve recipients, and create recipient-specific mailbox references. Keep large bodies separate from indexed mailbox metadata so listing an inbox does not read attachments."
+        },
+        {
+          "title": "Walkthrough",
+          "body": "Handle transient recipient or server failures with retry and preserve permanent outcomes for the sender. Use stable message identifiers where needed to recognize a delivery retry."
+        },
+        {
+          "title": "Trade-offs and checks",
+          "body": "Track search indexing and mailbox visibility independently. Deleting one mailbox copy should not remove bodies still referenced elsewhere. Garbage collection should respect the retention policy and every surviving reference."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-09-object-metadata-and-data",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 9",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Treat object metadata as the entry point to data placement",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 324,
+        "last": 372
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "A metadata record can map object keys and versions to stored chunks. Publishing that record after durable writes makes interrupted uploads easier to isolate."
+        },
+        {
+          "title": "Try the design",
+          "body": "Crash after storing chunks but before publishing metadata. Trace the reader experience and the cleanup procedure."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-object-storage",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 9",
+      "createdAt": "2026-11-27T18:00:00Z",
+      "title": "Publish an object only after its parts are durable",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-guide",
+        "chapter-walkthrough"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 324,
+        "last": 372
+      },
+      "slides": [
+        {
+          "title": "Core idea",
+          "body": "Create an upload session and accept independently retriable parts with integrity checks. Keep uncommitted parts outside the visible object namespace."
+        },
+        {
+          "title": "Walkthrough",
+          "body": "On completion, verify the parts and make one metadata change that publishes the object version. A retried completion can return the same result. Interrupted sessions need a bounded cleanup policy."
+        },
+        {
+          "title": "Trade-offs and checks",
+          "body": "Choose durability and replication according to the object contract. Listing and reading should have explicitly defined visibility after completion, overwrite, and deletion."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-09-storage-durability",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 9",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Compare redundancy choices for object data",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 324,
+        "last": 372
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "Replication and erasure coding can both survive failures, with different space, repair and read costs. Survival assumptions depend on how fragments or copies are distributed across failure domains."
+        },
+        {
+          "title": "Try the design",
+          "body": "Compare three copies with six data plus three parity fragments. Lose a zone and identify which layouts still serve the object."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-10-leaderboard-write-skew",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 10",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Route hot scores without making cross-shard ranking opaque",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 373,
+        "last": 406
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "When one ordered index becomes too busy, splitting writes can reduce contention. Reading a global top list then needs a merge or a separate projection."
+        },
+        {
+          "title": "Try the design",
+          "body": "Split scores by player shard and merge each shard's top ten. Explain what changes when you need one arbitrary player's exact global rank."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-leaderboard",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 10",
+      "createdAt": "2026-11-27T18:00:00Z",
+      "title": "Make rank stable under ties and replay",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-guide",
+        "chapter-walkthrough"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 373,
+        "last": 406
+      },
+      "slides": [
+        {
+          "title": "Core idea",
+          "body": "Store each player’s current score and pick a stable tie-breaker. A sorted index supports top entries efficiently. A separate player lookup helps answer where one player ranks without walking the whole list."
+        },
+        {
+          "title": "Walkthrough",
+          "body": "For very large populations, partition work and decide whether you need exact global rank or a bounded approximation. Merging top entries from partitions is easier than maintaining exact ranks for everyone."
+        },
+        {
+          "title": "Trade-offs and checks",
+          "body": "Apply score changes using durable event identities. Test retries, tie-heavy data, and a season reset. A new season needs its own namespace so late events cannot change the wrong board."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-10-rank-and-ties",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 10",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Define rank, ties and ordering as product behavior",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 373,
+        "last": 406
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "An ordered score index can answer global ranking, but pagination and tie displays need a deterministic convention. Some products show shared rank while others order by a secondary field."
+        },
+        {
+          "title": "Try the design",
+          "body": "Insert three identical scores and describe both the displayed rank and the cursor used to retrieve the next page."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-payment-system",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 11",
+      "createdAt": "2026-11-27T18:00:00Z",
+      "title": "Reconcile payments after ambiguous provider responses",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-guide",
+        "chapter-walkthrough"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 407,
+        "last": 441
+      },
+      "slides": [
+        {
+          "title": "Core idea",
+          "body": "Record each payment intent under a stable ID before contacting a payment provider. Keep provider operations and their observed results so a network timeout can be distinguished from a known decline."
+        },
+        {
+          "title": "Walkthrough",
+          "body": "Reuse the operation identity for safe retries where supported. Process provider callbacks idempotently, validate their source, and allow for duplicate or out-of-order delivery."
+        },
+        {
+          "title": "Trade-offs and checks",
+          "body": "Reconcile local state against the provider’s records. Escalate stale pending operations and check that every confirmed charge maps to one business transaction and one expected settlement."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-11-payment-lifecycle",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 11",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Track payment initiation and settlement as different stages",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 407,
+        "last": 441
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "Processing a charge can involve a provider, asynchronous updates and later settlement. Durable stages let the system reconcile a result that arrived after a timeout."
+        },
+        {
+          "title": "Try the design",
+          "body": "Lose the immediate response and receive two provider events. Identify how the payment moves through its states only once."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-11-payment-reconciliation",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 11",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Reconcile internal records with provider outcomes",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 407,
+        "last": 441
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "A provider report can reveal missing or mismatched payment events. Matching stable operation references makes discrepancies actionable."
+        },
+        {
+          "title": "Try the design",
+          "body": "Compare a day's internal records with a provider report and explain the next action for a missing charge and a duplicate webhook."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-12-ledger-and-projection",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 12",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Project wallet balances from durable ledger entries",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 442,
+        "last": 489
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "A ledger provides durable history, while a fast balance view is derived from it. A wallet transfer needs linked entries and a rule for consistent balances during projection lag."
+        },
+        {
+          "title": "Try the design",
+          "body": "Crash after recording both sides of a transfer but before updating balances. Rebuild the view and verify both accounts."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-digital-wallet",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 12",
+      "createdAt": "2026-11-27T18:00:00Z",
+      "title": "Derive balances from a ledger that always balances",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-guide",
+        "chapter-walkthrough"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 442,
+        "last": 489
+      },
+      "slides": [
+        {
+          "title": "Core idea",
+          "body": "Represent movement as paired debit and credit entries connected by a transfer ID. Keep the transfer history auditable. A cached balance can accelerate reads when it is checked against the ledger."
+        },
+        {
+          "title": "Walkthrough",
+          "body": "Prevent concurrent spending at the authoritative account or shard. A cross-shard transfer may require atomic coordination or visible pending state while each side is posted and reconciled."
+        },
+        {
+          "title": "Trade-offs and checks",
+          "body": "Retry under the same ID and ensure no side posts twice. Test coordinator failure between debit and credit, then decide which funds are available for immediate spending while recovery proceeds."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-12-wallet-partition-boundary",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 12",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Account for transfers that span wallet partitions",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 442,
+        "last": 489
+      },
+      "slides": [
+        {
+          "title": "Decide what a completed transfer promises",
+          "body": "Two balances in one shard can be updated in a local transaction. With balances on independent shards, a debit can become durable before the credit. Give each transfer a stable ID and record its progress so a caller reissuing a timed-out request can discover and resume the existing operation."
+        },
+        {
+          "title": "Choose an atomic or pending model",
+          "body": "An atomic cross-shard protocol coordinates both participants and must recover prepared state after coordinator failure. An asynchronous ledger can expose a pending transfer while durable posting and reconciliation proceed. Keep debits and credits balanced in the ledger and define whether pending funds are spendable. Replays must never create a second debit or credit."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-13-exchange-market-data",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 13",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Publish market data away from the matching path",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 490,
+        "last": 538
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "Market data consumers need updates and a way to resynchronize after gaps. Separate publication work prevents a slow subscriber from determining matching latency."
+        },
+        {
+          "title": "Try the design",
+          "body": "Drop one order-book update for a subscriber, then design sequence checking and snapshot recovery."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-13-order-sequencing",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 13",
+      "createdAt": "2026-11-28T04:50:00Z",
+      "title": "Preserve a reproducible input order for matching",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-topic"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 490,
+        "last": 538
+      },
+      "slides": [
+        {
+          "title": "Design decision",
+          "body": "A sequencer gives the matching engine an ordered stream of commands. A deterministic matching rule allows replay to reconstruct the order book and its trades."
+        },
+        {
+          "title": "Try the design",
+          "body": "Race two equal-price orders and a cancellation. Record their sequence and apply the same events twice to check reproducibility."
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview-vol-2-stock-exchange",
+      "category": "sd",
+      "source": "Alex Xu and Sahn Lam · System Design Interview Vol. 2 · Ch. 13",
+      "createdAt": "2026-11-27T18:00:00Z",
+      "title": "Make execution order deterministic for each order book",
+      "tags": [
+        "system-design-interview-vol-2",
+        "book-guide",
+        "chapter-walkthrough"
+      ],
+      "sourceUrl": "https://github.com/alex-xu-system/bytebytego/blob/main/system_design_links_vol2.md",
+      "sourcePages": {
+        "first": 490,
+        "last": 538
+      },
+      "slides": [
+        {
+          "title": "Core idea",
+          "body": "Route orders for an instrument to one logical ordering authority. Apply matching rules in a stable order. Emit executions and book updates from the sequence of accepted commands."
+        },
+        {
+          "title": "Walkthrough",
+          "body": "Use durable logs or equivalent recoverable state for orders and executions. Clients and market data consumers need sequence numbers to detect gaps and request a snapshot or replay."
+        },
+        {
+          "title": "Trade-offs and checks",
+          "body": "Treat order acceptance, execution, and downstream dissemination as different promises. Test reconnects and slow consumers without letting market data backpressure change the deterministic matching order."
+        }
+      ]
+    }
+  ]
+}

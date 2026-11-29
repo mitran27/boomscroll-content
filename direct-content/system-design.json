@@ -1,18 +1,6 @@
 {
   "posts": [
     {
-      "id": "linkedin-sd-0001",
-      "category": "sd",
-      "source": "Mostafa Hosseinzadeh · LinkedIn",
-      "createdAt": "2026-11-23T15:00:00Z",
-      "title": "Choose replication by its failure behavior",
-      "body": "Start with the behavior the application needs when a server or region goes offline. A single leader gives writes one coordination point. Multiple leaders can take writes in different locations, with a plan for reconciling conflicting changes.\n\nDesign exercise: Trace what happens when two regions edit the same profile while disconnected.",
-      "tags": [
-        "replication"
-      ],
-      "sourceUrl": "https://www.linkedin.com/posts/mostafa-hosseinzadeh_distributedsystems-dataengineering-softwarearchitecture-activity-7502931918707912704-qXta"
-    },
-    {
       "id": "b0001-sd-0101",
       "category": "sd",
       "source": "DDIA · Ch. 7 Transactions",
